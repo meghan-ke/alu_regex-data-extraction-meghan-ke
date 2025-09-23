@@ -5,11 +5,12 @@ const CreditcardRegex = /\b(?:\d[ -]*?){13,16}\b/g;
 const htmlRegex = /<([a-z]+)([^<]+)*(?:>(.*)<\/\1>|\s+\/>)/g;
 const hashtagRegex = /#[A-Za-z0-9_]+/g;
 
+// our function will compare our regex patterns to this sample text and output those that match the pattern we provided
 const sampleText = `
 Contact us at support@example.com or sales.team@company.co.uk.  
 Visit https://www.example.com or http://sub.example.org/page for details.  
 Call (123) 456-7890 or 123-456-7890 today!  
-Use card 123-567-901-345 or 4111111111111111 for payment.  
+Use card 123-567-901-345(not required) or 4111111111111111 for payment.  
 Stay updated with #NewLaunch and #RegexRocks, my#space!.  
 
 <p>Welcome to <a href="https://test.com">our site</a></p>
@@ -26,7 +27,7 @@ function getMatches (regex, text) {
 };
 //this function collects all the matches and pushes them into an array
 
-
+// this outputs the match that were found into an array
 console.log(getMatches(emailRegex, sampleText));
 console.log(getMatches(urlRgex, sampleText));
 console.log(getMatches(phoneRegex, sampleText));
