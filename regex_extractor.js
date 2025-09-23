@@ -1,9 +1,9 @@
 const emailRegex = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g;
-const urlRgex = /\b(https?:\/\/[^\s/$.?#].[^\s]*)\b/g;
-const phoneRegex = /\b\d{3}[-.]?\d{3}[-.]?\d{4}\b/g;
+const urlRgex = /\bhttps?:\/\/[^\s"']+/g;
+const phoneRegex = /\b(?:\(\d{3}\)\s?|\d{3}[-.]?)\d{3}[-.]?\d{4}\b/g;
 const CreditcardRegex = /\b(?:\d[ -]*?){13,16}\b/g;
 const htmlRegex = /<([a-z]+)([^<]+)*(?:>(.*)<\/\1>|\s+\/>)/g;
-const hashtagRegex = /#\w+/g;
+const hashtagRegex = /#[A-Za-z0-9_]+/g;
 
 const sampleText = `
 Contact us at support@example.com or sales.team@company.co.uk.  
